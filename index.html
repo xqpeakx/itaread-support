@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ItaRead — Privacy-First Imageboard &amp; Fediverse Reader for iOS</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5e5e66;
+      --accent: #0058d6;
+      --border: #d2d2d7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0c0e;
+        --surface: #16181c;
+        --text: #f5f5f7;
+        --muted: #9e9ea8;
+        --accent: #4da3ff;
+        --border: #2c2f36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 10px;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    strong { color: var(--text); }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-top: 24px;
+    }
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      font-weight: 600;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li { margin-bottom: 6px; }
+    footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ItaRead</h1>
+    <p>A fast, native, privacy-first imageboard and Fediverse reader for iPhone and iPad—supporting 30+ imageboard engines alongside Mastodon, Pleroma, Akkoma, GoToSocial, Pixelfed, Lemmy, PieFed, and Mbin.</p>
+
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+      <a href="https://github.com/xqpeakx/itaread-support/issues">Support &amp; Bug Reports</a>
+    </div>
+
+    <div class="card">
+      <h2>Support</h2>
+      <p>ItaRead ships with no bundled sites or accounts. Add any compatible public imageboard from the <strong>Boards</strong> tab or preview/sign into any Fediverse server from the <strong>Fediverse</strong> tab—or share any link directly from Safari.</p>
+      <ul>
+        <li><strong>Verification &amp; Accounts:</strong> Manage imageboard site verifications (Cloudflare, Anubis, block-bypass, 4chan Pass) and Mastodon/Lemmy accounts under <em>Settings &rarr; Accounts</em>.</li>
+        <li><strong>Privacy &amp; Content Controls:</strong> Manage on-device Core ML image screening, blur rules, muted words, Mastodon v2 server filters, hidden posts/IDs, blocked images, native moderation reporting, and Face ID Privacy Lock in <em>Settings</em>.</li>
+        <li><strong>ItaRead Pro &amp; Subscriptions:</strong> Manage or restore <em>ItaRead Pro</em> (Lifetime, Annual, or Monthly) anytime under <em>Settings &rarr; ItaRead Pro</em> or Apple Account Settings.</li>
+        <li><strong>Need Help?</strong> Open an issue on <a href="https://github.com/xqpeakx/itaread-support/issues">GitHub Issues</a> with your iOS version and steps to reproduce.</li>
+      </ul>
+    </div>
+
+    <footer>
+      ItaRead is an independent reader with zero ads, zero tracking, and zero affiliation with any imageboard site or Fediverse server.
+    </footer>
+  </main>
+</body>
+</html>

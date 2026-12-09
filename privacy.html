@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ItaRead Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5e5e66;
+      --accent: #0058d6;
+      --border: #d2d2d7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0c0e;
+        --surface: #16181c;
+        --text: #f5f5f7;
+        --muted: #9e9ea8;
+        --accent: #4da3ff;
+        --border: #2c2f36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .back:hover { text-decoration: underline; }
+    h1 {
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .updated {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.12rem;
+      margin: 26px 0 8px;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="index.html">&larr; ItaRead Support</a>
+    <h1>ItaRead Privacy Policy</h1>
+    <p class="updated">Last updated: December 8, 2026</p>
+
+    <p>ItaRead is built to be private by default. It has no developer-operated servers, collects no analytics, shows no ads, and does not track you.</p>
+
+    <h2>Data ItaRead Collects</h2>
+    <p><strong>None.</strong> ItaRead does not collect, transmit, sell, or share personal information, usage telemetry, crash logs, advertising identifiers, or browsing history with its developer or any third party.</p>
+
+    <h2>Network Connections</h2>
+    <p>ItaRead connects directly from your device only to:</p>
+    <ol>
+      <li><strong>Imageboard sites you explicitly add</strong> by address, to load boards, catalogs, threads, and media. Unverified API and image requests send no cookies or device-identifying headers. If a site requires browser verification (such as Cloudflare, Anubis, or a block-bypass check) or a pass/account sign-in, clearance cookies and the matching browser user-agent are stored strictly for that host and cleared when you clear the site session or turn off <em>Stay Signed In to Sites</em>.</li>
+      <li><strong>Fediverse servers you explicitly browse or sign into</strong> (such as Mastodon, Pleroma, Akkoma, GoToSocial, Pixelfed, Lemmy, PieFed, or Mbin instances), to load timelines, communities, notifications, direct/private messages, custom emojis, server filters, and posts or reports you submit. OAuth access tokens and Lemmy JWTs are stored exclusively in your device's encrypted <strong>iOS Keychain</strong> and are sent only to the specific server you authorized.</li>
+      <li><strong>External web pages you choose to open</strong> from a post, reverse image search link, or posting/reporting form. Inside posting and reporting web views, ItaRead blocks known ad and tracking networks and third-party tracking cookies (allowing cookies only for embedded human-verification providers such as Cloudflare Turnstile, hCaptcha, or reCAPTCHA), and defaults to a non-persistent session unless you opt in to <em>Stay Signed In to Sites</em>.</li>
+      <li><strong>Apple's App Store (StoreKit)</strong>, solely to load pricing, process <em>ItaRead Pro</em> subscriptions, lifetime unlocks, or optional Tip Jar contributions, and verify entitlements locally on your device.</li>
+    </ol>
+
+    <h2>On-Device Image Screening &amp; Translation</h2>
+    <p>ItaRead includes a bundled Core ML model (<code>NSFWModel</code>) to optionally blur explicit or suggestive images, as well as on-device visual similarity blocking and Apple's on-device translation framework. All image classification, visual fingerprinting, and translation run locally on your device—no image or post is ever uploaded to any developer server.</p>
+
+    <h2>Data Stored on Your Device</h2>
+    <p>Your added sites, Fediverse account metadata, drafts, favorites, watched threads, reading positions, saved offline copies, filters, custom themes, and settings are stored locally on your device. Fediverse authentication tokens stay encrypted in iOS Keychain. You can inspect counts and sizes and delete any category at any time under <strong>Settings &rarr; Kept on This iPhone</strong>, or export/import a local JSON backup.</p>
+
+    <h2>Widgets, Live Activities &amp; Background Refresh</h2>
+    <p>Home Screen / Lock Screen Quick Launch widgets and Dynamic Island Live Activities operate locally on your device. When enabled, iOS Background App Refresh checks your watched imageboard threads and signed-in Fediverse inbox directly against the servers you configured.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Face ID / Passcode:</strong> Used only if you enable Privacy Lock, strictly to unlock ItaRead on your device.</li>
+      <li><strong>Photo Library (Add Only):</strong> Requested only when you choose to save an image or video to Photos. ItaRead never requests full photo library read access; attaching photos uses the system photo picker.</li>
+      <li><strong>Notifications:</strong> Requested only if you enable reply, watched-thread, or Fediverse inbox notifications; all notifications are scheduled locally on your device.</li>
+    </ul>
+
+    <h2>Terms of Use</h2>
+    <p>Use of ItaRead and any in-app purchases or subscriptions is governed by Apple's Standard License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>).</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions or support, open an issue at <a href="https://github.com/xqpeakx/itaread-support/issues">github.com/xqpeakx/itaread-support/issues</a>.</p>
+  </main>
+</body>
+</html>
