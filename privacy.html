@@ -4,115 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ItaRead Privacy Policy</title>
+  <meta name="description" content="How ItaRead handles local data, sign-ins, network requests, optional I2P and Tailscale connections, and permissions.">
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f5f5f7;
-      --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #5e5e66;
-      --accent: #0058d6;
-      --border: #d2d2d7;
+      --paper: #fff;
+      --ink: #111;
+      --quiet: #55555e;
+      --rule: #d2d2d7;
+      --marker: #ffd60a;
+      --mono: "SFMono-Regular", ui-monospace, Menlo, monospace;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b0c0e;
-        --surface: #16181c;
-        --text: #f5f5f7;
-        --muted: #9e9ea8;
-        --accent: #4da3ff;
-        --border: #2c2f36;
-      }
+      :root { --paper: #101012; --ink: #f6f6f6; --quiet: #b4b4bd; --rule: #404044; }
     }
     * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      max-width: 680px;
       margin: 0 auto;
-      padding: 44px 20px 64px;
+      padding: 0 clamp(1.125rem, 4vw, 3.25rem);
+      max-width: 73rem;
+      font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-wrap: anywhere;
     }
-    .back {
-      display: inline-block;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    a:hover, .current { background: var(--marker); color: #111; text-decoration: none; }
+    .skip { position: absolute; top: -15rem; background: var(--paper); padding: .6rem; }
+    .skip:focus { top: .5rem; }
+    header, footer, .brand, nav, .plan { display: flex; align-items: center; gap: 1rem; }
+    header, footer, .plan { justify-content: space-between; flex-wrap: wrap; }
+    header { border-bottom: 2px solid; padding: 1.25rem 0; }
+    header a, aside a { text-decoration: none; }
+    .brand { font-size: 1.5rem; letter-spacing: -.055em; font-weight: 800; gap: .4rem; }
+    .brand svg { width: 1.55em; height: 1.55em; }
+    nav { font-size: .95rem; font-weight: 600; gap: .75rem; }
+    nav a { padding: .1rem .35rem; }
+    .spread { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 42rem); gap: clamp(2.5rem, 7vw, 6.25rem); margin: 4rem 0; }
+    .contents { position: sticky; top: 1.5rem; }
+    .eyebrow, code, .date, .price, footer { font-family: var(--mono); }
+    .eyebrow { margin: 0 0 1rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--quiet); }
+    aside ol { padding: 0; margin: 0; list-style: none; }
+    aside li { border-top: 1px solid var(--rule); margin: 0; }
+    aside a { display: flex; gap: .75rem; padding: .75rem .12rem; font-size: .925rem; line-height: 1.35; }
+    aside a::before { content: counter(list-item, decimal-leading-zero); flex: none; white-space: nowrap; font: .8125rem/1.6 var(--mono); }
+    h1, h2, h3 { margin: 0; line-height: 1.08; text-wrap: balance; }
+    h1 { font-size: clamp(2.35rem, 5.7vw, 4.25rem); letter-spacing: -.04em; }
+    h2 { border-top: 1px solid var(--ink); padding-top: 1.125rem; font-size: 1.58rem; margin-top: 2.5rem; letter-spacing: -.025em; }
+    h2:target::before { content: ""; display: inline-block; width: .28em; height: .8em; background: var(--marker); margin-right: .3em; }
+    p, ul, ol { margin: .9rem 0; }
+    main li { margin: .8rem 0; }
+    main ul, main ol { padding-inline-start: 1.35rem; }
+    main li::marker { color: var(--quiet); font-family: var(--mono); font-size: .9rem; }
+    code { font-size: .91em; }
+    .lead { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.45; margin: 1.25rem 0; }
+    .date { font-size: .875rem; color: var(--quiet); }
+    .plan { gap: .25rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; margin-top: 1.5rem; }
+    .plan + p { margin-top: .35rem; }
+    .price { font-size: 1rem; font-variant-numeric: tabular-nums; }
+    .note { color: var(--quiet); font-size: .95rem; }
+    .action { display: inline-block; padding: .55em 1em; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; }
+    footer { color: var(--quiet); border-top: 1px solid var(--rule); padding: 1.4rem 0 2rem; font-size: .85rem; }
+    @media (max-width: 46rem) {
+      .spread { display: flex; flex-direction: column; gap: 2rem; margin: 2rem 0 3rem; }
+      .contents { position: static; }
+      aside ol { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+      aside a { padding: .4rem 0; text-decoration: underline; }
+      aside li { border: none; }
+      aside a::before, .eyebrow { display: none; }
+      .brand { font-size: 1.3rem; }
+      nav { font-size: .9rem; gap: .35rem; }
+      header { gap: .5rem; }
     }
-    .back:hover { text-decoration: underline; }
-    h1 {
-      font-size: 1.9rem;
-      letter-spacing: -0.02em;
-      margin: 0 0 6px;
-    }
-    .updated {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-    h2 {
-      font-size: 1.12rem;
-      margin: 26px 0 8px;
-    }
-    p, li {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-    strong { color: var(--text); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ol, ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
+    @media (max-height: 36rem) { .contents { position: static; } }
+    @media print { header, aside, footer { display: none; } .spread { display: block; margin: 0; } h2 { break-after: avoid; } }
   </style>
 </head>
-<body>
-  <main>
-    <a class="back" href="index.html">&larr; ItaRead Support</a>
-    <h1>ItaRead Privacy Policy</h1>
-    <p class="updated">Last updated: December 8, 2026</p>
-
-    <p>ItaRead is built to be private by default. It has no developer-operated servers, collects no analytics, shows no ads, and does not track you.</p>
-
-    <h2>Data ItaRead Collects</h2>
-    <p><strong>None.</strong> ItaRead does not collect, transmit, sell, or share personal information, usage telemetry, crash logs, advertising identifiers, or browsing history with its developer or any third party.</p>
-
-    <h2>Network Connections</h2>
-    <p>ItaRead connects directly from your device only to:</p>
-    <ol>
-      <li><strong>Imageboard sites you explicitly add</strong> by address, to load boards, catalogs, threads, and media. Unverified API and image requests send no cookies or device-identifying headers. If a site requires browser verification (such as Cloudflare, Anubis, or a block-bypass check) or a pass/account sign-in, clearance cookies and the matching browser user-agent are stored strictly for that host and cleared when you clear the site session or turn off <em>Stay Signed In to Sites</em>.</li>
-      <li><strong>Fediverse servers you explicitly browse or sign into</strong> (such as Mastodon, Pleroma, Akkoma, GoToSocial, Pixelfed, Lemmy, PieFed, or Mbin instances), to load timelines, communities, notifications, direct/private messages, custom emojis, server filters, and posts or reports you submit. OAuth access tokens and Lemmy JWTs are stored exclusively in your device's encrypted <strong>iOS Keychain</strong> and are sent only to the specific server you authorized.</li>
-      <li><strong>External web pages you choose to open</strong> from a post, reverse image search link, or posting/reporting form. Inside posting and reporting web views, ItaRead blocks known ad and tracking networks and third-party tracking cookies (allowing cookies only for embedded human-verification providers such as Cloudflare Turnstile, hCaptcha, or reCAPTCHA), and defaults to a non-persistent session unless you opt in to <em>Stay Signed In to Sites</em>.</li>
-      <li><strong>Apple's App Store (StoreKit)</strong>, solely to load pricing, process <em>ItaRead Pro</em> subscriptions, lifetime unlocks, or optional Tip Jar contributions, and verify entitlements locally on your device.</li>
-    </ol>
-
-    <h2>On-Device Image Screening &amp; Translation</h2>
-    <p>ItaRead includes a bundled Core ML model (<code>NSFWModel</code>) to optionally blur explicit or suggestive images, as well as on-device visual similarity blocking and Apple's on-device translation framework. All image classification, visual fingerprinting, and translation run locally on your device—no image or post is ever uploaded to any developer server.</p>
-
-    <h2>Data Stored on Your Device</h2>
-    <p>Your added sites, Fediverse account metadata, drafts, favorites, watched threads, reading positions, saved offline copies, filters, custom themes, and settings are stored locally on your device. Fediverse authentication tokens stay encrypted in iOS Keychain. You can inspect counts and sizes and delete any category at any time under <strong>Settings &rarr; Kept on This iPhone</strong>, or export/import a local JSON backup.</p>
-
-    <h2>Widgets, Live Activities &amp; Background Refresh</h2>
-    <p>Home Screen / Lock Screen Quick Launch widgets and Dynamic Island Live Activities operate locally on your device. When enabled, iOS Background App Refresh checks your watched imageboard threads and signed-in Fediverse inbox directly against the servers you configured.</p>
-
-    <h2>Permissions</h2>
-    <ul>
-      <li><strong>Face ID / Passcode:</strong> Used only if you enable Privacy Lock, strictly to unlock ItaRead on your device.</li>
-      <li><strong>Photo Library (Add Only):</strong> Requested only when you choose to save an image or video to Photos. ItaRead never requests full photo library read access; attaching photos uses the system photo picker.</li>
-      <li><strong>Notifications:</strong> Requested only if you enable reply, watched-thread, or Fediverse inbox notifications; all notifications are scheduled locally on your device.</li>
-    </ul>
-
-    <h2>Terms of Use</h2>
-    <p>Use of ItaRead and any in-app purchases or subscriptions is governed by Apple's Standard License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>).</p>
-
-    <h2>Contact</h2>
-    <p>For privacy questions or support, open an issue at <a href="https://github.com/xqpeakx/itaread-support/issues">github.com/xqpeakx/itaread-support/issues</a>.</p>
-  </main>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="ItaRead support home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="currentColor" d="M2 6l17 3v26L2 32zm36 0L21 9v26l17-3z"/>
+        <path stroke="var(--paper)" stroke-width="2" d="M6 13l7 1.25M6 18l10 1.75M6 23l8 1.5M25 14l8-1.4M25 19l10-1.75"/>
+        <path fill="#ffd60a" d="M25 23l9-1.6v4L25 27z"/>
+      </svg>ItaRead
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html">Support</a>
+      <a class="current" aria-current="page" href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <div class="spread">
+    <aside aria-label="On this page">
+      <div class="contents">
+        <p class="eyebrow">On this page</p>
+        <ol role="list">
+          <li><a href="#collects">What we collect</a></li>
+          <li><a href="#network">Network connections</a></li>
+          <li><a href="#on-device">Screening and translation</a></li>
+          <li><a href="#stored">Stored data</a></li>
+          <li><a href="#widgets">Background activity</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#terms">Terms of use</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </div>
+    </aside>
+    <main id="main">
+      <h1>ItaRead Privacy Policy</h1>
+      <p class="date">Last updated: December 19, 2026</p>
+      <p class="lead">ItaRead has no developer-operated servers, ads, analytics, or tracking. Your device connects to the sites you use and may also contact public directories, media hosts and other services described below. Each service handles requests under its own privacy policy.</p>
+      <h2 id="collects">Data ItaRead Collects</h2>
+      <p><strong>The developer collects no data through the app.</strong> ItaRead does not send your reading history, messages, account details, or device identifiers to the developer. If you open a public support issue, anyone can read what you include. Leave out private links, account details, and personal information.</p>
+      <h2 id="network">Network Connections</h2>
+      <p>On a direct connection, a server can see the requesting IP address, the time, and what you request. A post can load content from other servers, including media hosts. They can receive requests even when you do not open a link. Opening a form can contact a verification service before you submit it.</p>
+      <ol>
+      <li>
+      <p><strong>Imageboards.</strong> ItaRead contacts the sites you enter to identify them and load boards, catalogs, threads, and media. If you verify a site or sign in, ItaRead can keep clearance cookies and the matching browser user agent for that host. Clear the site session or turn off <em>Stay Signed In to Sites</em> to clear saved sessions.</p>
+      </li>
+      <li>
+      <p><strong>Fediverse servers.</strong> Browsing, signing in, and refreshing can request public posts, communities, messages, notifications, custom emoji, and filters. The server receives posts, files, and reports you submit. Servers may share posts with other servers. Removing local data does not delete a post or account on a server.</p>
+      <p><strong>Search and discovery.</strong> Opening Fediverse search or discovering communities can contact public directories. Fediverse search can send search terms to these servers even if your home server is private. The built-in directories are <code>lemmy.world</code>, <code>sh.itjust.works</code>, <code>lemmy.ml</code> and <code>feddit.org</code>. A community address can also lead to a request to its own server. Do not enter private information in search.</p>
+      <p><strong>Sign-in.</strong> ItaRead keeps OAuth app registration credentials, access tokens, and Lemmy sign-in tokens in the iOS Keychain. Removing an account can leave the server’s app registration in the Keychain. A server may retain an authorization even if sign-in did not finish or you removed the account locally. Check connected apps on that server to revoke access.</p>
+      </li>
+      <li>
+      <p><strong>Web pages and forms.</strong> Opening links, searching by image, or using a posting or reporting form can send the page or image address to another service. Forms can load verification tools such as Cloudflare Turnstile, hCaptcha, or reCAPTCHA. ItaRead limits known trackers in these forms and uses a temporary browser session by default.</p>
+      </li>
+      <li>
+      <p><strong>The App Store.</strong> ItaRead uses Apple’s StoreKit for prices, Pro purchases, subscriptions, optional tips, and restoring purchases. ItaRead verifies purchase entitlements on your device.</p>
+      </li>
+      <li>
+      <p><strong>Optional I2P connections.</strong> I2P is off by default. With the built-in router on, ItaRead opens only <code>.b32.i2p</code> addresses on I2P. To find peers on first use or replace stale peers, it downloads signed lists from public I2P reseed servers over HTTPS. These requests use a temporary session without a cache, cookies, or stored credentials. The servers receive no board addresses.</p>
+      <p>The built-in router makes direct, encrypted connections to I2P peers. Your network, reseed servers, and peers can see your IP address and that you use I2P. The router uses a fresh identity each time it starts and never relays traffic for other users. It pauses shortly after you leave the app. Background refresh skips I2P threads in this mode.</p>
+      <p>Allow Cellular Data is off by default. This setting applies to peer connections and reseed downloads. With cellular off, the router waits for Wi-Fi or Ethernet. It follows an active VPN over either one, and pauses when iOS reports that the VPN runs over cellular. Some VPNs hide the network they use. With one of those, the router runs only while your device has a Wi-Fi or Ethernet link and iOS does not mark the connection as expensive, as it does for cellular and Personal Hotspot. So the router pauses on a Personal Hotspot, and it can run over cellular if Wi-Fi is joined but not working and iOS does not mark the VPN’s connection as expensive. With cellular on, it follows the system route, including an active VPN. Changing networks or turning a VPN on or off causes the router to reconnect when allowed.</p>
+      <p>You can also connect to your own I2P router over <strong>Tailscale</strong> directly inside ItaRead, allowing another VPN such as Mullvad to stay active on your device. In Tailscale mode, ItaRead runs Tailscale’s client (<code>tsnet</code>) over ordinary sockets and sends requests for both <code>.b32.i2p</code> and named <code>.i2p</code> addresses only to the Tailscale router IP and port you configure. ItaRead contacts Tailscale’s coordination servers—and encrypted DERP relays when direct UDP port 41641 is unavailable—over your active connection (including Mullvad’s exit IP when active). Your <code>.i2p</code> destinations and board contents remain encrypted inside WireGuard to your router. Tailscale pauses shortly after you leave ItaRead, and background refresh skips I2P threads in this mode.</p>
+      <p>You can instead test and use an external SOCKS5 router on your own network, including for human-readable <code>.i2p</code> names. The connection to that router is unencrypted. The router can see the addresses you request. Use a router and network you trust.</p>
+      <p>Posts and uploads can identify you. Native I2P requests use a fixed English language header. Site scripts are off on I2P. Opening a form such as New Thread, Reply, Report, or verification may still send your preferred languages and region through WebKit before you submit anything. This applies to images and other resources the form loads and can help a site link visits.</p>
+      </li>
+      </ol>
+      <h2 id="on-device">On-Device Image Screening &amp; Translation</h2>
+      <p>ItaRead includes a bundled Core ML model (<code>NSFWModel</code>) to optionally blur explicit or suggestive images, as well as on-device visual similarity blocking and Apple's on-device translation framework. All image classification, visual fingerprinting, and translation run locally on your device—no image or post is ever uploaded to any developer server.</p>
+      <h2 id="stored">Data Stored on Your Device</h2>
+      <p>ItaRead stores your sites, Fediverse account details, drafts, favorites, watched threads, reading positions, offline copies, filters, custom themes, and settings locally. Depending on your device settings, iOS backups can include Fediverse data files and their recovery copies. Under <strong>Settings → Kept on This iPhone</strong> you can see counts and sizes and delete your sites, favorites, watched threads, saved offline copies, history, filters, cached images, and site sign-ins. Fediverse accounts are removed under <strong>Settings → Accounts</strong>, and custom themes under <strong>Settings → Theme</strong>.</p>
+      <p><strong>Backups and recovery.</strong> An exported JSON backup includes sites, favorite boards, watched threads, muted words, and blocked image fingerprints. It leaves out sign-in credentials, custom themes, and offline media. Treat the file as private. Clearing data in ItaRead does not erase files you exported. If the library or Fediverse data file is damaged, ItaRead may keep a recovery copy on your device. Clearing entries in the app does not erase that copy, which may include earlier history or account details.</p>
+      <p>The built-in I2P router keeps a peer database (<code>netDb</code>) and local router files outside device backups. Connection credentials stay in memory. Turning off I2P or switching from Built-in to External or Tailscale schedules removal of built-in router data and temporary I2P media. Saved sites, history, and offline copies stay until you clear them. Forgetting I2P Router Data while Built-in is on starts a fresh connection.</p>
+      <p>With in-app Tailscale, the node identity stays outside device backups. Optional Tailscale pre-auth keys stay in the iOS Keychain (<code>AfterFirstUnlockThisDeviceOnly</code>), outside exported backups and <code>UserDefaults</code>. Use <strong>Sign Out &amp; Forget Tailscale Data</strong> or <strong>Settings → Kept on This iPhone → Tailscale Data</strong> to delete the saved key and local Tailscale state. ItaRead also tries to sign out when Tailscale is active. If it is offline or stopped, remove the device in your Tailscale admin console.</p>
+      <h2 id="widgets">Widgets, Live Activities &amp; Background Refresh</h2>
+      <p>Home Screen and Lock Screen Quick Launch widgets and Dynamic Island Live Activities operate locally on your device. When enabled, iOS Background App Refresh checks your watched imageboard threads and signed-in Fediverse inbox against the servers you configured. It skips I2P threads unless the external router runs on this device.</p>
+      <h2 id="permissions">Permissions</h2>
+      <ul>
+      <li><strong>Local Network.</strong> iOS may request access when you test or use a router on your local network or when Tailscale tries to reach a nearby peer directly.</li>
+      <li><strong>Face ID / Passcode.</strong> Privacy Lock uses your device’s authentication to unlock ItaRead when enabled.</li>
+      <li><strong>Photo Library (Add Only).</strong> ItaRead requests access to save media when you choose to save it to Photos. Attaching photos uses the system photo picker.</li>
+      <li><strong>Notifications.</strong> ItaRead requests permission when you enable reply, watched-thread, or Fediverse inbox alerts. It schedules notifications locally on your device.</li>
+      </ul>
+      <h2 id="terms">Terms of Use</h2>
+      <p>Use of ItaRead and any in-app purchases or subscriptions is governed by Apple's Standard License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>).</p>
+      <h2 id="contact">Contact</h2>
+      <p>For privacy questions or support, open an issue at <a href="https://github.com/xqpeakx/itaread-support/issues">github.com/xqpeakx/itaread-support/issues</a>.</p>
+    </main>
+  </div>
+  <footer>
+    <a href="index.html">Support</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
